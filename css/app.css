@@ -563,3 +563,189 @@ input[type=date]::-webkit-date-and-time-value { text-align: left; }
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { transition: none !important; }
 }
+
+/* =====================================================================
+   Theme: Cozy Night Farm
+   Pixel-art farm-game feel: a starry night sky, wooden plank bars,
+   parchment cards with chunky outlines and hard pixel shadows, and
+   glowing gold accents. Colors are variables: text on the sky uses
+   --text/--muted; parchment surfaces swap those to --ink/--ink-muted.
+   ===================================================================== */
+
+@font-face {
+  font-family: "Pixelify Sans";
+  src: url("../fonts/pixelify-sans.woff2") format("woff2");
+  font-weight: 400 700;
+  font-display: swap;
+}
+
+:root {
+  --bg: #1a1736;
+  --sky-2: #2a2552;
+  --surface: #f3e2b8;          /* parchment */
+  --surface-2: #e4cc95;        /* darker parchment */
+  --field: #fbf1d6;            /* inputs */
+  --border: #3b2516;           /* dark wood outline */
+  --text: #f6ead0;             /* text on the night sky */
+  --muted: #b3a8d6;
+  --ink: #3b2516;              /* text on parchment */
+  --ink-muted: #85633f;
+  --accent: #f7c548;           /* gold */
+  --accent-ink: #3b2516;
+  --glow: rgba(247, 197, 72, 0.55);
+  --good: #3f8f2f;             /* leaf green, readable on parchment */
+  --danger: #c4392b;
+  --wood: #7a4a2a;
+  --wood-dark: #5a331b;
+  --pixel-shadow: 4px 4px 0 #0d0b1f;
+  --radius: 6px;
+  --pixel: "Pixelify Sans", ui-monospace, monospace;
+}
+
+/* Night sky with pixel stars and a soft moonglow */
+html { background: var(--bg); }
+body {
+  background:
+    radial-gradient(80% 40% at 85% -5%, rgba(247, 225, 160, 0.18), transparent 70%),
+    radial-gradient(1.6px 1.6px at 23px 41px, #fff8 99%, transparent),
+    radial-gradient(1.6px 1.6px at 97px 13px, #fff6 99%, transparent),
+    radial-gradient(2px 2px at 151px 87px, #fde9a8aa 99%, transparent),
+    radial-gradient(1.4px 1.4px at 61px 129px, #fff5 99%, transparent),
+    linear-gradient(180deg, var(--sky-2) 0%, var(--bg) 55%) fixed;
+  background-size: auto, 170px 170px, 170px 170px, 170px 170px, 170px 170px, auto;
+  background-attachment: fixed;
+}
+
+/* Parchment surfaces swap to dark ink */
+.card, .stat, .sheet, .segmented, .toast, select, .btn, .pay-btn, .form-error {
+  --text: var(--ink);
+  --muted: var(--ink-muted);
+  color: var(--text);
+}
+.pos { color: var(--good); }
+.card .pos, .stat .pos, .sheet .pos { color: var(--good); }
+main > .total-line .pos, main > .filter-row .pos { color: #8fe07a; }
+
+/* Pixel font for titles, numbers and labels */
+.topbar h1, .month-label, .section-head h2, .sheet-head h2, .goal .row-name,
+.tabbar a span, .btn, .pay-btn, .group-head, .segmented button, .fab {
+  font-family: var(--pixel);
+}
+/* Money stays in a clear bold font: pixel digits (5 vs S) are too easy to misread */
+.stat-value { font-weight: 800; letter-spacing: -0.01em; }
+.row-amt, .item-amt { font-weight: 700; }
+
+/* Wooden plank bars */
+.topbar, .tabbar {
+  background:
+    repeating-linear-gradient(180deg, transparent 0 15px, rgba(0, 0, 0, 0.18) 15px 17px),
+    linear-gradient(180deg, var(--wood), var(--wood-dark));
+  -webkit-backdrop-filter: none;
+  backdrop-filter: none;
+}
+.topbar { border-bottom: 3px solid var(--border); box-shadow: 0 3px 0 #0d0b1f; }
+.topbar h1 { color: var(--accent); font-size: 26px; text-shadow: 2px 2px 0 var(--border), 0 0 14px var(--glow); }
+.month-label { color: var(--text); text-shadow: 2px 2px 0 var(--border); font-size: 17px; }
+.month-label.is-other { color: var(--accent); }
+.icon-btn { color: var(--text); }
+.icon-btn:active { background: rgba(0, 0, 0, 0.2); }
+
+.tabbar { border-top: 3px solid var(--border); }
+.tabbar a { color: #e6cfa3; font-size: 11.5px; }
+.tabbar a.active { color: var(--accent); }
+.tabbar a.active svg { filter: drop-shadow(0 0 6px var(--glow)); stroke-width: 2.4; }
+
+/* Parchment cards with chunky outlines and hard shadows */
+.card, .stat, .segmented {
+  background: var(--surface);
+  border: 3px solid var(--border);
+  box-shadow: var(--pixel-shadow), inset 0 0 0 2px rgba(255, 255, 255, 0.35);
+}
+.budget-row, .item { border-bottom: 2px dashed rgba(59, 37, 22, 0.28); }
+.budget-row:active, button.item:active, .item-tap:active, .link-card:active { background: var(--surface-2); }
+
+/* The first stat (Income, Total) is a glowing gold coin card */
+.stats > .stat:first-child {
+  background: linear-gradient(180deg, #ffd96a, #f0b429);
+  box-shadow: var(--pixel-shadow), 0 0 22px var(--glow), inset 0 0 0 2px rgba(255, 255, 255, 0.5);
+}
+.stats > .stat:first-child .stat-label { color: var(--wood-dark); }
+
+/* Section titles on the sky glow gold */
+.section-head h2 {
+  color: var(--accent);
+  font-size: 16px;
+  letter-spacing: 0.04em;
+  text-shadow: 2px 2px 0 #0d0b1f, 0 0 10px var(--glow);
+}
+.text-btn { color: var(--accent); font-family: var(--pixel); text-shadow: 0 0 8px var(--glow); }
+.group-head { color: var(--accent); font-size: 14px; }
+/* Links inside parchment cards use wood brown; gold would vanish */
+.card .text-btn, .card .add-item, .sheet .text-btn { color: var(--wood); text-shadow: none; font-family: var(--pixel); }
+
+/* Chunky glowing progress bars with pixel segments */
+.bar {
+  position: relative;
+  height: 14px;
+  border: 2px solid var(--border);
+  border-radius: 3px;
+  background: #d8bf86;
+  overflow: visible;
+}
+.bar > span {
+  border-radius: 1px;
+  background:
+    repeating-linear-gradient(90deg, transparent 0 8px, rgba(0, 0, 0, 0.16) 8px 10px),
+    linear-gradient(180deg, rgba(255, 255, 255, 0.35) 0 35%, transparent 35%),
+    var(--c, var(--accent));
+  box-shadow: 0 0 10px var(--c, var(--accent));
+}
+.bar.over > span { background: var(--danger); box-shadow: 0 0 12px var(--danger); }
+.dot { width: 12px; height: 12px; border-radius: 2px; box-shadow: 0 0 0 2px var(--border); }
+
+/* Buttons */
+.btn, .pay-btn {
+  border: 2px solid var(--border);
+  border-radius: var(--radius);
+  background: var(--surface-2);
+  box-shadow: 2px 2px 0 var(--border);
+}
+.btn:active, .pay-btn:active { transform: translate(2px, 2px); box-shadow: none; }
+.btn-primary, .pay-btn.paid {
+  background: var(--accent);
+  color: var(--accent-ink);
+  border-color: var(--border);
+  box-shadow: 2px 2px 0 var(--border), 0 0 12px var(--glow);
+}
+.btn-danger { background: #f2c2b4; color: var(--danger); border-color: var(--border); }
+.fab {
+  border: 3px solid var(--border);
+  border-radius: 10px;
+  background: var(--accent);
+  color: var(--accent-ink);
+  box-shadow: var(--pixel-shadow), 0 0 24px var(--glow);
+}
+
+.segmented button { color: var(--ink-muted); }
+.segmented button[aria-selected="true"] { background: var(--accent); color: var(--ink); box-shadow: 2px 2px 0 var(--border); }
+
+/* Forms */
+input:not([type=radio]):not([type=file]), select {
+  background-color: var(--field);
+  border: 2px solid var(--border);
+  border-radius: var(--radius);
+  color: var(--ink);
+}
+input:focus { border-color: var(--border); box-shadow: 0 0 0 3px var(--accent), 0 0 12px var(--glow); }
+.chip span { background: var(--field); border: 2px solid var(--border); border-radius: var(--radius); }
+.chip input:checked + span { background: var(--accent); border-color: var(--border); box-shadow: 0 0 10px var(--glow); }
+.swatch span { border-radius: 4px; box-shadow: 0 0 0 2px var(--border); }
+.swatch input:checked + span { border-color: var(--field); box-shadow: 0 0 0 3px var(--border), 0 0 12px var(--c); }
+
+/* Sheets and toast */
+.sheet { border: 3px solid var(--border); border-bottom: 0; border-radius: 12px 12px 0 0; }
+.sheet-backdrop { background: rgba(10, 8, 28, 0.65); }
+.toast { background: var(--surface); border: 3px solid var(--border); box-shadow: var(--pixel-shadow); }
+
+/* Empty states sit on the sky inside list cards and on the page */
+.card .empty { color: var(--ink-muted); }

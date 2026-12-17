@@ -1,7 +1,7 @@
 // Service worker: caches the app so it works offline.
 // Raise VERSION on every change you deploy. The new number makes phones
 // download the new files and show an "Update" prompt.
-const VERSION = 1;
+const VERSION = 2;
 const CACHE = `budget-v${VERSION}`;
 
 const ASSETS = [
@@ -14,6 +14,7 @@ const ASSETS = [
   './js/store.js',
   './js/ui.js',
   './js/util.js',
+  './fonts/pixelify-sans.woff2',
   './icons/icon.svg',
   './icons/icon-192.png',
   './icons/icon-512.png',

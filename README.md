@@ -22,7 +22,8 @@ The app calls `navigator.storage.persist()` so the browser does not clear your d
 
 ```
 index.html          App shell
-css/app.css         Styles (dark theme, safe-area padding)
+css/app.css         Styles ("Cozy Night Farm" pixel theme, safe-area padding)
+fonts/              Pixelify Sans pixel font (SIL Open Font License, see OFL.txt)
 js/app.js           Views, forms, routing, service worker registration
 js/store.js         Data model and budgeting logic
 js/db.js            IndexedDB wrapper
